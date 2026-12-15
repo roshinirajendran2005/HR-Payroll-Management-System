@@ -588,3 +588,72 @@ button {
         min-width: 850px;
     }
 }
+
+/* SALARY SECTION */
+#salarySection {
+    width: 100%;
+    margin-top: 25px;
+    padding: 25px;
+    box-sizing: border-box;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+    overflow-x: auto;
+}
+
+#salarySection h2 {
+    margin-bottom: 25px;
+    color: #1e293b;
+    font-size: 24px;
+    text-align: left;
+}
+
+#salarySection .table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+#salarySection table {
+    width: 100%;
+    min-width: 750px;
+    border-collapse: collapse;
+    table-layout: auto;
+}
+
+#salarySection th,
+#salarySection td {
+    padding: 15px 12px;
+    text-align: center;
+    border-bottom: 1px solid #e2e8f0;
+    white-space: nowrap;
+}
+
+#salarySection th {
+    background: #f1f5f9;
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#salarySection td {
+    color: #475569;
+    font-size: 14px;
+}
+
+#salarySection tbody tr:hover {
+    background: #f8fafc;
+}
+
+#salarySection button {
+    margin-top: 22px;
+    padding: 10px 24px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+#salarySection button:hover {
+    background: #1d4ed8;
+}

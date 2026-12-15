@@ -247,3 +247,185 @@ function closeAttendance() {
 
     showMessage("");
 }
+
+// VIEW LEAVE REQUESTS
+async function viewLeaves() {
+    const leaveSection = document.getElementById("leaveSection");
+    const leaveTableBody = document.getElementById("leaveTableBody");
+
+    try {
+        leaveTableBody.innerHTML =
+            `<tr><td colspan="6">Loading leave requests...</td></tr>`;
+
+        const response = await fetch("/api/employee/leaves");
+
+        if (!response.ok) {
+            throw new Error("Unable to load leave requests.");
+        }
+
+        const leaves = await response.json();
+
+        leaveSection.hidden = false;
+
+        document.getElementById("profileSection").hidden = true;
+        document.getElementById("attendanceSection").hidden = true;
+
+        if (leaves.length === 0) {
+            leaveTableBody.innerHTML =
+                `<tr><td colspan="6">No leave requests available.</td></tr>`;
+        } else {
+            leaveTableBody.innerHTML = leaves.map(leave => `
+                <tr>
+                    <td>${leave.id}</td>
+                    <td>${leave.leaveType}</td>
+                    <td>${leave.startDate}</td>
+                    <td>${leave.endDate}</td>
+                    <td>${leave.reason}</td>
+                    <td>${leave.status}</td>
+                </tr>
+            `).join("");
+        }
+
+        leaveSection.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+    } catch (error) {
+        showMessage(error.message, "red");
+    }
+}
+
+
+// APPLY FOR LEAVE
+async function applyLeave(event) {
+    event.preventDefault();
+
+    const leaveData = {
+        leaveType: document.getElementById("leaveType").value,
+        startDate: document.getElementById("leaveStartDate").value,
+        endDate: document.getElementById("leaveEndDate").value,
+        reason: document.getElementById("leaveReason").value.trim()
+    };
+
+    if (leaveData.endDate < leaveData.startDate) {
+        showMessage("End date cannot be before start date.", "red");
+        return;
+    }
+
+    try {
+        const response = await fetch("/api/employee/leaves", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(leaveData)
+        });
+
+        if (!response.ok) {
+            throw new Error(await response.text() ||
+                "Unable to submit leave request.");
+        }
+
+        document.getElementById("leaveForm").reset();
+
+        showMessage("Leave request submitted successfully!", "green");
+
+        await viewLeaves();
+
+    } catch (error) {
+        showMessage(error.message, "red");
+    }
+}
+
+
+// CLOSE LEAVE SECTION
+function closeLeaves() {
+    document.getElementById("leaveSection").hidden = true;
+    showMessage("");
+}
+
+
+// VIEW EMPLOYEE SALARY
+async function viewSalary() {
+
+    const salarySection = document.getElementById("salarySection");
+    const salaryTableBody = document.getElementById("salaryTableBody");
+
+    try {
+
+        salaryTableBody.innerHTML =
+            `<tr><td colspan="7">Loading salary details...</td></tr>`;
+
+        const response = await fetch("/api/employee/salary");
+
+        if (!response.ok) {
+            throw new Error("Unable to load salary details. Status: " + response.status);
+        }
+
+        const salaries = await response.json();
+
+        // Hide other sections
+        document.getElementById("profileSection").hidden = true;
+        document.getElementById("attendanceSection").hidden = true;
+        document.getElementById("leaveSection").hidden = true;
+
+        salarySection.hidden = false;
+
+        if (salaries.length === 0) {
+
+            salaryTableBody.innerHTML =
+                `<tr><td colspan="7">No salary records available.</td></tr>`;
+
+        } else {
+
+            salaryTableBody.innerHTML = salaries.map(salary => {
+
+                const monthName = new Date(
+                    salary.payrollYear,
+                    salary.payrollMonth - 1
+                ).toLocaleString("en-IN", { month: "long" });
+
+                return `
+                    <tr>
+                        <td>${salary.id}</td>
+                        <td>${monthName}</td>
+                        <td>${salary.payrollYear}</td>
+                        <td>₹${salary.basicSalary}</td>
+                        <td>₹${salary.allowances}</td>
+                        <td>₹${salary.deductions}</td>
+                        <td>₹${salary.netSalary}</td>
+                    </tr>
+                `;
+
+            }).join("");
+
+        }
+
+        salarySection.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+        showMessage("");
+
+    } catch (error) {
+
+        console.error("Salary loading error:", error);
+        showMessage(error.message, "red");
+
+    }
+}
+
+
+// CLOSE SALARY SECTION
+function closeSalary() {
+
+    const section = document.getElementById("salarySection");
+
+    if (section) {
+        section.hidden = true;
+    }
+
+    showMessage("");
+}

@@ -263,3 +263,252 @@ nav a:hover {
         width: 100%;
     }
 }
+
+/* ==========================================
+   ADD EMPLOYEE FORM - ALIGNMENT FIX
+========================================== */
+
+.add-employee-container {
+    width: 100%;
+    max-width: 1000px;
+    margin: 35px auto;
+    padding: 35px 40px;
+    background: #ffffff;
+    border: 1px solid #e5e9f2;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(25, 42, 80, 0.06);
+}
+
+.add-employee-container h1 {
+    margin-bottom: 8px;
+    text-align: left;
+}
+
+.add-employee-container .form-description {
+    margin-bottom: 30px;
+    color: #758198;
+    font-size: 14px;
+}
+
+.add-employee-container form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 25px;
+    align-items: start;
+}
+
+.add-employee-container .form-group {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+}
+
+.add-employee-container .form-group label {
+    margin-bottom: 9px;
+    color: #39465c;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.add-employee-container .form-group input,
+.add-employee-container .form-group select,
+.add-employee-container .form-group textarea {
+    width: 100%;
+    min-height: 46px;
+    margin: 0;
+    padding: 12px 14px;
+    border: 1px solid #dce2ed;
+    border-radius: 8px;
+    background: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.add-employee-container .form-group input:focus,
+.add-employee-container .form-group select:focus,
+.add-employee-container .form-group textarea:focus {
+    border-color: #3157d5;
+    box-shadow: 0 0 0 3px rgba(49, 87, 213, 0.10);
+    outline: none;
+}
+
+.add-employee-container .full-width {
+    grid-column: 1 / -1;
+}
+
+.add-employee-container .form-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: flex-start;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.add-employee-container .form-actions button {
+    min-width: 150px;
+    min-height: 44px;
+}
+
+@media (max-width: 650px) {
+    .add-employee-container {
+        margin: 15px auto;
+        padding: 22px 18px;
+    }
+
+    .add-employee-container form {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .add-employee-container .full-width,
+    .add-employee-container .form-actions {
+        grid-column: 1;
+    }
+
+    .add-employee-container .form-actions {
+        flex-direction: column;
+    }
+
+    .add-employee-container .form-actions button {
+        width: 100%;
+    }
+}
+
+/* ADD EMPLOYEE FORM ALIGNMENT */
+
+form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 25px;
+    align-items: start;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+}
+
+.form-group label {
+    margin-bottom: 9px;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    min-height: 46px;
+    margin: 0;
+}
+
+@media (max-width: 650px) {
+    form {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* EMPLOYEE REGISTRATION PAGE */
+
+.employee-registration {
+    max-width: 950px;
+    padding: 35px 40px;
+}
+
+.employee-registration .registration-header {
+    margin-bottom: 30px;
+}
+
+.employee-registration .registration-header h1 {
+    font-size: 26px;
+    margin-bottom: 10px;
+}
+
+.employee-registration .registration-header h2 {
+    margin-bottom: 8px;
+    color: #3157d5;
+    font-size: 18px;
+}
+
+.employee-registration .registration-header p {
+    color: #758198;
+    margin: 0;
+}
+
+.employee-registration form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 25px;
+    align-items: start;
+}
+
+.employee-registration .form-group {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+}
+
+.employee-registration .form-group label {
+    margin-bottom: 9px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.employee-registration .form-group input {
+    width: 100%;
+    height: 46px;
+    margin: 0;
+}
+
+.employee-registration .form-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.employee-registration .form-actions button {
+    min-width: 180px;
+    height: 44px;
+}
+
+.employee-registration .cancel-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 100px;
+    height: 44px;
+    padding: 0 18px;
+    border: 1px solid #dce2ed;
+    border-radius: 8px;
+    color: #475569;
+    background: #f8fafc;
+}
+
+.employee-registration .cancel-button:hover {
+    background: #e9eef5;
+}
+
+.employee-registration #message {
+    margin-top: 18px;
+}
+
+@media (max-width: 650px) {
+    .employee-registration {
+        padding: 22px 18px;
+    }
+
+    .employee-registration form {
+        grid-template-columns: 1fr;
+    }
+
+    .employee-registration .form-actions {
+        grid-column: 1;
+        flex-wrap: wrap;
+    }
+}
+

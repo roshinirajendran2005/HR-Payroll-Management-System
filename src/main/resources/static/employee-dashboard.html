@@ -34,7 +34,7 @@
                 My Attendance
             </a>
             <a href="#leave"
-               onclick="showNotice(event, 'Leave Management'); return false;">
+               onclick="viewLeaves(); return false;">
                 Leave Management
             </a>
 
@@ -121,7 +121,7 @@
                     <h3>Leave Management</h3>
                     <p>Apply for leave and check your leave status.</p>
 
-                    <button onclick="showNotice(event, 'Leave Management')">
+                    <button onclick="viewLeaves()">
                         Manage Leave
                     </button>
                 </div>
@@ -133,7 +133,7 @@
                     <h3>My Salary</h3>
                     <p>View your salary details and salary slips.</p>
 
-                    <button onclick="showNotice(event, 'Salary Details')">
+                    <button onclick="viewSalary()">
                         View Salary
                     </button>
                 </div>
@@ -266,8 +266,105 @@
 
             </div>
 
+
         </section>
 
+        <!-- LEAVE MANAGEMENT SECTION -->
+        <section id="leaveSection" class="profile-section" hidden>
+
+            <div class="section-heading">
+                <h2>Leave Management</h2>
+                <button onclick="closeLeaves()">Close</button>
+            </div>
+
+            <h3>Apply for Leave</h3>
+
+            <form id="leaveForm" onsubmit="applyLeave(event)">
+
+                <div class="form-group">
+                    <label>Leave Type</label>
+                    <select id="leaveType" required>
+                        <option value="">Select Leave Type</option>
+                        <option value="Casual Leave">Casual Leave</option>
+                        <option value="Sick Leave">Sick Leave</option>
+                        <option value="Earned Leave">Earned Leave</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Start Date</label>
+                    <input type="date" id="leaveStartDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label>End Date</label>
+                    <input type="date" id="leaveEndDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Reason</label>
+                    <textarea id="leaveReason" required></textarea>
+                </div>
+
+                <button type="submit">Submit Leave Request</button>
+            </form>
+
+            <h3>My Leave Requests</h3>
+
+            <div class="table-container">
+                <table class="attendance-table">
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Leave Type</th>
+                        <th>Start Date</th>
+                        <th>End Date</th>
+                        <th>Reason</th>
+                        <th>Status</th>
+                    </tr>
+                    </thead>
+                    <tbody id="leaveTableBody">
+                    <tr>
+                        <td colspan="6">No leave requests available.</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- SALARY SECTION -->
+        <section id="salarySection" hidden>
+
+            <h2>My Salary Details</h2>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Payroll ID</th>
+                        <th>Month</th>
+                        <th>Year</th>
+                        <th>Basic Salary</th>
+                        <th>Allowances</th>
+                        <th>Deductions</th>
+                        <th>Net Salary</th>
+                    </tr>
+                    </thead>
+
+                    <tbody id="salaryTableBody">
+                    <tr>
+                        <td colspan="7">No salary records available.</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <button type="button" onclick="closeSalary()">
+                Close
+            </button>
+
+        </section>
 
         <!-- Notification -->
         <div id="message" class="message"></div>
