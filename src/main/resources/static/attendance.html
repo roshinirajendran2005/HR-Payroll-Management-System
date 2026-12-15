@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HRMS - Attendance Management</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>HR & Payroll Management System</h1>
+<h2>Attendance Management</h2>
+
+<p><a href="employees.html">Employee List</a></p>
+
+<form id="attendanceForm">
+
+    <label>Employee ID</label>
+    <input type="number" id="employeeId" min="1" required>
+
+    <label>Attendance Date</label>
+    <input type="date" id="attendanceDate" required>
+
+    <label>Status</label>
+    <select id="status" required>
+        <option value="">Select Status</option>
+        <option value="PRESENT">Present</option>
+        <option value="ABSENT">Absent</option>
+        <option value="HALF DAY">Half Day</option>
+    </select>
+
+    <label>Check In</label>
+    <input type="time" id="checkIn">
+
+    <label>Check Out</label>
+    <input type="time" id="checkOut">
+
+    <label>Remarks</label>
+    <input type="text" id="remarks">
+
+    <button type="submit">Save Attendance</button>
+
+    <p id="message"></p>
+</form>
+
+<h2>Attendance Records</h2>
+
+<table border="1" width="100%" cellpadding="8">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Employee ID</th>
+        <th>Employee Name</th>
+        <th>Date</th>
+        <th>Status</th>
+        <th>Check In</th>
+        <th>Check Out</th>
+        <th>Action</th>
+    </tr>
+    </thead>
+    <tbody id="attendanceTable"></tbody>
+</table>
+
+<script src="attendance.js"></script>
+</body>
+</html>

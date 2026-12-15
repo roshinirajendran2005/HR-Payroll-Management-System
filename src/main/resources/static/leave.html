@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HRMS - Leave Management</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>HR & Payroll Management System</h1>
+<h2>Leave Management</h2>
+
+<h3>Apply for Leave</h3>
+
+<form id="leaveForm">
+    <label>Employee ID</label>
+    <input type="number" id="employeeId" required>
+
+    <label>Leave Type</label>
+    <select id="leaveType" required>
+        <option value="">Select Leave Type</option>
+        <option value="CASUAL">Casual Leave</option>
+        <option value="SICK">Sick Leave</option>
+        <option value="ANNUAL">Annual Leave</option>
+    </select>
+
+    <label>Start Date</label>
+    <input type="date" id="startDate" required>
+
+    <label>End Date</label>
+    <input type="date" id="endDate" required>
+
+    <label>Reason</label>
+    <textarea id="reason" required></textarea>
+
+    <button type="submit">Apply Leave</button>
+</form>
+
+<p id="message"></p>
+
+<h3>Leave Requests</h3>
+
+<table border="1">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Employee</th>
+        <th>Leave Type</th>
+        <th>Start Date</th>
+        <th>End Date</th>
+        <th>Reason</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+    </thead>
+    <tbody id="leaveTable"></tbody>
+</table>
+
+<a href="employees.html">Back to Employee List</a>
+
+<script src="leave.js"></script>
+</body>
+</html>
+```

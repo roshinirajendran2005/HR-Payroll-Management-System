@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HRMS - Admin Dashboard</title>
+    <link rel="stylesheet" href="admin-dashboard.css">
+</head>
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <h2>HRMS</h2>
+            <p>Administration</p>
+        </div>
+
+        <nav>
+            <a class="active" href="admin-dashboard.html">Dashboard</a>
+            <a href="employees.html">Employees</a>
+            <a href="add-employee.html">Add Employee</a>
+            <a href="attendance.html">Attendance</a>
+            <a href="leave.html">Leave Management</a>
+            <a href="payroll.html">Payroll</a>
+        </nav>
+
+        <button class="logout-button" onclick="logout()">Logout</button>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Admin Dashboard</h1>
+                <p>Welcome to HR and Payroll Management System</p>
+            </div>
+            <div class="admin-profile">
+                <div class="avatar">A</div>
+                <span>HR Administrator</span>
+            </div>
+        </header>
+
+        <section class="welcome-banner">
+            <div>
+                <h2>Welcome, Administrator!</h2>
+                <p>Manage your employees and daily HR operations from one place.</p>
+            </div>
+            <span class="banner-icon">HR</span>
+        </section>
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <p>Total Employees</p>
+                <h2 id="totalEmployees">0</h2>
+                <span>Registered employees</span>
+            </div>
+
+            <div class="stat-card">
+                <p>Attendance Records</p>
+                <h2 id="totalAttendance">0</h2>
+                <span>Recorded attendance entries</span>
+            </div>
+
+            <div class="stat-card">
+                <p>Pending Leaves</p>
+                <h2 id="pendingLeaves">0</h2>
+                <span>Requests awaiting approval</span>
+            </div>
+
+            <div class="stat-card">
+                <p>Payroll Records</p>
+                <h2 id="totalPayroll">0</h2>
+                <span>Generated payroll entries</span>
+            </div>
+
+        </section>
+
+        <section class="section">
+            <div class="section-heading">
+                <h2>Management Modules</h2>
+                <p>Choose a module to manage</p>
+            </div>
+
+            <div class="module-grid">
+
+                <a href="employees.html" class="module-card">
+                    <div class="module-icon">01</div>
+                    <h3>Employee Management</h3>
+                    <p>Add, view, update and delete employee records.</p>
+                    <span>Open Module →</span>
+                </a>
+
+                <a href="attendance.html" class="module-card">
+                    <div class="module-icon">02</div>
+                    <h3>Attendance Management</h3>
+                    <p>Manage employee attendance and working hours.</p>
+                    <span>Open Module →</span>
+                </a>
+
+                <a href="leave.html" class="module-card">
+                    <div class="module-icon">03</div>
+                    <h3>Leave Management</h3>
+                    <p>Review, approve and reject leave requests.</p>
+                    <span>Open Module →</span>
+                </a>
+
+                <a href="payroll.html" class="module-card">
+                    <div class="module-icon">04</div>
+                    <h3>Payroll Management</h3>
+                    <p>Generate payroll and manage salary records.</p>
+                    <span>Open Module →</span>
+                </a>
+
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script src="admin-dashboard.js"></script>
+</body>
+</html>

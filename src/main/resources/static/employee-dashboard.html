@@ -1,0 +1,283 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HRMS - Employee Dashboard</title>
+
+    <link rel="stylesheet" href="employee-dashboard.css">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h2>HR<span>MS</span></h2>
+            <p>Employee Portal</p>
+        </div>
+
+        <nav class="sidebar-menu">
+            <a href="#dashboard" class="active">Dashboard</a>
+
+            <a href="#profile"
+               onclick="viewProfile(); return false;">
+                My Profile
+            </a>
+
+            <a href="#attendance"
+               onclick="viewAttendance(); return false;">
+                My Attendance
+            </a>
+            <a href="#leave"
+               onclick="showNotice(event, 'Leave Management'); return false;">
+                Leave Management
+            </a>
+
+            <a href="#salary"
+               onclick="showNotice(event, 'Salary Details'); return false;">
+                My Salary
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button class="logout-btn" onclick="logout()">
+                Logout
+            </button>
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Header -->
+        <header class="top-header">
+
+            <div>
+                <h1>Employee Dashboard</h1>
+                <p>Welcome to your employee portal</p>
+            </div>
+
+            <div class="user-info">
+                <div class="user-avatar">E</div>
+                <span>Employee</span>
+            </div>
+
+        </header>
+
+
+        <!-- Dashboard -->
+        <section id="dashboard">
+
+            <div class="welcome-section">
+                <h2>Welcome Back!</h2>
+                <p>
+                    Manage your profile, attendance, leave requests
+                    and salary information from one place.
+                </p>
+            </div>
+
+
+            <!-- Service Cards -->
+            <div class="service-grid">
+
+                <!-- Profile Card -->
+                <div class="service-card">
+                    <div class="card-icon">👤</div>
+                    <h3>My Profile</h3>
+                    <p>View and update your personal information.</p>
+
+                    <button onclick="viewProfile()">
+                        View Profile
+                    </button>
+
+                    <button onclick="editProfile()">
+                        Edit Profile
+                    </button>
+                </div>
+
+
+                <!-- Attendance Card -->
+                <div class="service-card">
+                    <div class="card-icon">📅</div>
+                    <h3>My Attendance</h3>
+                    <p>Check your attendance records.</p>
+
+                    <button onclick="viewAttendance()">
+                        View Attendance
+                    </button>
+                </div>
+
+
+                <!-- Leave Card -->
+                <div class="service-card">
+                    <div class="card-icon">📝</div>
+                    <h3>Leave Management</h3>
+                    <p>Apply for leave and check your leave status.</p>
+
+                    <button onclick="showNotice(event, 'Leave Management')">
+                        Manage Leave
+                    </button>
+                </div>
+
+
+                <!-- Salary Card -->
+                <div class="service-card">
+                    <div class="card-icon">💰</div>
+                    <h3>My Salary</h3>
+                    <p>View your salary details and salary slips.</p>
+
+                    <button onclick="showNotice(event, 'Salary Details')">
+                        View Salary
+                    </button>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Profile Section -->
+        <section id="profileSection" class="profile-section" hidden>
+
+            <div class="section-heading">
+                <div>
+                    <h2>My Profile</h2>
+                    <p>View and manage your personal details.</p>
+                </div>
+
+                <button class="close-btn" onclick="closeProfile()">
+                    Close
+                </button>
+            </div>
+
+
+            <div class="profile-card">
+
+                <div class="profile-avatar">
+                    👤
+                </div>
+
+                <div class="profile-details">
+
+                    <div class="form-group">
+                        <label>Employee ID</label>
+                        <input type="text" id="profileId" readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Employee Name</label>
+                        <input type="text" id="profileName" readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" id="profileEmail" readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="text" id="profilePhone" readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Department</label>
+                        <input type="text" id="profileDepartment" readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Designation</label>
+                        <input type="text" id="profileDesignation" readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Joining Date</label>
+                        <input type="text" id="profileJoiningDate" readonly>
+                    </div>
+
+                </div>
+
+
+                <div class="profile-actions">
+
+                    <button
+                            id="saveProfileButton"
+                            onclick="saveProfile()"
+                            hidden>
+                        Save Changes
+                    </button>
+
+                    <button
+                            class="cancel-btn"
+                            id="cancelProfileButton"
+                            onclick="closeProfile()"
+                            hidden>
+                        Cancel
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Attendance Section -->
+        <section id="attendanceSection" class="profile-section" hidden>
+
+            <div class="section-heading">
+                <div>
+                    <h2>My Attendance</h2>
+                    <p>View your attendance history and working hours.</p>
+                </div>
+
+                <button class="close-btn" onclick="closeAttendance()">
+                    Close
+                </button>
+            </div>
+
+            <div class="attendance-table-container">
+
+                <table class="attendance-table">
+
+                    <thead>
+                    <tr>
+                        <th>Attendance ID</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Check In</th>
+                        <th>Check Out</th>
+                        <th>Remarks</th>
+                    </tr>
+                    </thead>
+
+                    <tbody id="attendanceTableBody">
+                    <tr>
+                        <td colspan="6">No attendance records available.</td>
+                    </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- Notification -->
+        <div id="message" class="message"></div>
+
+    </main>
+
+</div>
+
+
+<script src="employee-dashboard.js"></script>
+
+</body>
+</html>
