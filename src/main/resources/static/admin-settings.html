@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Account Settings</title>
+    <link rel="stylesheet" href="admin-settings.css">
+</head>
+<body>
+
+<div class="settings-container">
+
+    <button class="back-button"
+            onclick="window.location.href='/admin-dashboard.html'">
+        ← Back to Dashboard
+    </button>
+
+    <header>
+        <h1>Account Settings</h1>
+        <p>Manage your administrator account preferences.</p>
+    </header>
+
+    <section class="settings-card">
+        <h2>Account Information</h2>
+        <p>Details associated with your administrator account.</p>
+
+        <div class="setting-row">
+            <span>Full Name</span>
+            <strong id="settingName">Loading...</strong>
+        </div>
+
+        <div class="setting-row">
+            <span>Email Address</span>
+            <strong id="settingEmail">Loading...</strong>
+        </div>
+
+        <div class="setting-row">
+            <span>Account Role</span>
+            <strong id="settingRole">Loading...</strong>
+        </div>
+
+        <div class="setting-row">
+            <span>Account Created</span>
+            <strong id="settingCreated">Loading...</strong>
+        </div>
+    </section>
+
+    <section class="settings-card">
+        <h2>Preferences</h2>
+        <p>Choose your dashboard preferences.</p>
+
+        <div class="preference-row">
+            <div>
+                <strong>Dashboard Notifications</strong>
+                <p>Show dashboard notification messages.</p>
+            </div>
+            <label class="switch">
+                <input type="checkbox" id="notifications">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <div class="preference-row">
+            <div>
+                <strong>Compact Dashboard</strong>
+                <p>Use a compact dashboard layout.</p>
+            </div>
+            <label class="switch">
+                <input type="checkbox" id="compactDashboard">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <button class="save-button" onclick="savePreferences()">
+            Save Preferences
+        </button>
+
+        <p id="settingsMessage"></p>
+    </section>
+
+</div>
+
+<script src="admin-settings.js"></script>
+</body>
+</html>

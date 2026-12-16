@@ -1,0 +1,155 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f3f5fb;
+    padding: 35px 20px;
+    min-height: 100vh;
+}
+
+.settings-container {
+    max-width: 850px;
+    margin: auto;
+}
+
+.back-button {
+    background: #3157d5;
+    color: white;
+    padding: 11px 18px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+header {
+    margin: 25px 0;
+}
+
+header h1 {
+    color: #26345c;
+    font-size: 28px;
+}
+
+header p {
+    color: #777;
+    margin-top: 8px;
+}
+
+.settings-card {
+    background: white;
+    padding: 28px;
+    border-radius: 12px;
+    margin-bottom: 22px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+}
+
+.settings-card h2 {
+    color: #26345c;
+    margin-bottom: 8px;
+}
+
+.settings-card > p {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.setting-row,
+.preference-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 17px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.setting-row span {
+    color: #777;
+}
+
+.setting-row strong {
+    color: #26345c;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.preference-row strong {
+    color: #26345c;
+}
+
+.preference-row p {
+    color: #888;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.save-button {
+    margin-top: 22px;
+    background: #3157d5;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.switch {
+    position: relative;
+    width: 46px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+.switch input {
+    display: none;
+}
+
+.slider {
+    position: absolute;
+    inset: 0;
+    background: #ccc;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.slider::before {
+    content: "";
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    left: 3px;
+    bottom: 3px;
+    background: white;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+.switch input:checked + .slider {
+    background: #3157d5;
+}
+
+.switch input:checked + .slider::before {
+    transform: translateX(22px);
+}
+
+#settingsMessage {
+    margin-top: 15px;
+}
+
+@media (max-width: 600px) {
+    .settings-card {
+        padding: 20px;
+    }
+
+    .setting-row {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

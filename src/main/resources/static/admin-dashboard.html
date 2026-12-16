@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -35,15 +36,95 @@
                 <h1>Admin Dashboard</h1>
                 <p>Welcome to HR and Payroll Management System</p>
             </div>
-            <div class="admin-profile">
-                <div class="avatar">A</div>
-                <span>HR Administrator</span>
+
+            <!-- Admin Profile -->
+            <div class="profile-container">
+
+                <button class="admin-profile"
+                        id="profileButton"
+                        type="button"
+                        onclick="toggleProfileMenu()">
+
+                    <div class="avatar" id="adminAvatar">A</div>
+
+                    <div class="profile-info">
+                        <span id="adminName">Loading...</span>
+                        <small>Administrator</small>
+                    </div>
+
+                    <span class="dropdown-arrow">▼</span>
+                </button>
+
+                <!-- Profile Dropdown -->
+                <div class="profile-dropdown" id="profileDropdown">
+
+                    <div class="dropdown-profile-info">
+                        <div class="avatar" id="dropdownAvatar">A</div>
+
+                        <div>
+                            <h3 id="dropdownAdminName">Loading...</h3>
+                            <p id="adminEmail">Loading email...</p>
+                            <span class="role-label">Administrator</span>
+                        </div>
+                    </div>
+
+                    <div class="dropdown-divider"></div>
+
+                    <button type="button" class="profile-menu-item"
+                            onclick="openAdminProfile()">
+                        <span>👤</span>
+                        <div>
+                            <strong>My Profile</strong>
+                            <small>View your account information</small>
+                        </div>
+                    </button>
+
+                    <button type="button" class="profile-menu-item"
+                            onclick="openAccountSettings()">
+                        <span>⚙️</span>
+                        <div>
+                            <strong>Account Settings</strong>
+                            <small>Manage your account preferences</small>
+                        </div>
+                    </button>
+
+                    <button type="button" class="profile-menu-item"
+                            onclick="openChangePassword()">
+                        <span>🔒</span>
+                        <div>
+                            <strong>Change Password</strong>
+                            <small>Update your login password</small>
+                        </div>
+                    </button>
+
+                    <button type="button" class="profile-menu-item"
+                            onclick="openSecuritySettings()">
+                        <span>🛡️</span>
+                        <div>
+                            <strong>Security</strong>
+                            <small>Manage account security</small>
+                        </div>
+                    </button>
+
+                    <div class="dropdown-divider"></div>
+
+                    <button type="button"
+                            class="profile-menu-item logout-menu-item"
+                            onclick="logout()">
+                        <span>↪</span>
+                        <div>
+                            <strong>Logout</strong>
+                            <small>Sign out of your account</small>
+                        </div>
+                    </button>
+
+                </div>
             </div>
         </header>
 
         <section class="welcome-banner">
             <div>
-                <h2>Welcome, Administrator!</h2>
+                <h2>Welcome, <span id="welcomeAdminName">Administrator</span>!</h2>
                 <p>Manage your employees and daily HR operations from one place.</p>
             </div>
             <span class="banner-icon">HR</span>

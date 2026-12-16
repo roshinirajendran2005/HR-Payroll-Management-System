@@ -11,6 +11,7 @@ import java.util.Optional;
 public interface AppUserRepository extends JpaRepository<AppUser, Long> {
 
     Optional<AppUser> findByEmail(String email);
+    boolean existsByEmailAndIdNot(String email, Long id);
 
     boolean existsByEmail(String email);
 }

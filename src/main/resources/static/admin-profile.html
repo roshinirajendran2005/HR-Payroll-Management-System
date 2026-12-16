@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin My Profile</title>
+    <link rel="stylesheet" href="admin-profile.css">
+</head>
+<body>
+
+<div class="profile-container">
+
+    <div class="profile-header">
+        <button class="back-button" onclick="window.location.href='/admin-dashboard.html'">
+            ← Back to Dashboard
+        </button>
+        <h1>My Profile</h1>
+        <p>Manage your administrator account information</p>
+    </div>
+
+    <div class="profile-card">
+
+        <div class="profile-avatar" id="profileAvatar">A</div>
+
+        <h2 id="displayName">Loading...</h2>
+        <p id="displayEmail">Loading...</p>
+        <span class="role-badge">Administrator</span>
+
+        <hr>
+
+        <form id="profileForm">
+
+            <div class="form-group">
+                <label for="fullName">Full Name</label>
+                <input type="text" id="fullName" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="role">Account Role</label>
+                <input type="text" id="role" value="ADMIN" disabled>
+            </div>
+
+            <div class="form-actions">
+                <button type="button" class="cancel-btn"
+                        onclick="loadProfile()">Cancel</button>
+                <button type="submit" class="save-btn">Save Changes</button>
+            </div>
+
+            <p id="message"></p>
+
+        </form>
+    </div>
+</div>
+
+<script src="admin-profile.js"></script>
+</body>
+</html>
