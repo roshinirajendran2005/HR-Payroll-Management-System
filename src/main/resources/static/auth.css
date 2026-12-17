@@ -108,3 +108,19 @@ body {
     margin-top: 15px;
     text-align: center;
 }
+.forgot-password {
+    text-align: right;
+    margin: 8px 0 15px;
+}
+
+.forgot-password a {
+    color: #3157d5;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.forgot-password a:hover {
+    text-decoration: underline;
+}

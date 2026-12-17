@@ -3,6 +3,9 @@ package com.hrms.controller;
 
 import com.hrms.entity.Employee;
 import com.hrms.service.EmployeeService;
+import com.hrms.service.ActivityLogService;
+
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -13,15 +16,33 @@ import java.util.List;
 public class EmployeeController {
 
     private final EmployeeService employeeService;
+    private final ActivityLogService activityLogService;
 
-    public EmployeeController(EmployeeService employeeService) {
+    public EmployeeController(
+            EmployeeService employeeService,
+            ActivityLogService activityLogService) {
+
         this.employeeService = employeeService;
+        this.activityLogService = activityLogService;
     }
 
     // Register employee
     @PostMapping
-    public Employee addEmployee(@RequestBody Employee employee) {
-        return employeeService.addEmployee(employee);
+    public Employee addEmployee(
+            @RequestBody Employee employee,
+            Authentication authentication) {
+
+        Employee savedEmployee =
+                employeeService.addEmployee(employee);
+
+        activityLogService.logActivity(
+                authentication.getName(),
+                "CREATE",
+                "Added a new employee: " +
+                        savedEmployee.getEmployeeName()
+        );
+
+        return savedEmployee;
     }
 
     // Get all employees
@@ -38,16 +59,42 @@ public class EmployeeController {
 
     // Delete employee
     @DeleteMapping("/{id}")
-    public String deleteEmployee(@PathVariable Long id) {
+    public String deleteEmployee(
+            @PathVariable Long id,
+            Authentication authentication) {
+
+        Employee employee =
+                employeeService.getEmployeeById(id);
+
         employeeService.deleteEmployee(id);
+
+        activityLogService.logActivity(
+                authentication.getName(),
+                "DELETE",
+                "Deleted employee: " +
+                        employee.getEmployeeName()
+        );
+
         return "Employee deleted successfully";
     }
-    // Update Employee
+
+    // Update employee
     @PutMapping("/{id}")
     public Employee updateEmployee(
             @PathVariable Long id,
-            @RequestBody Employee updatedEmployee) {
+            @RequestBody Employee updatedEmployee,
+            Authentication authentication) {
 
-        return employeeService.updateEmployee(id, updatedEmployee);
+        Employee employee =
+                employeeService.updateEmployee(id, updatedEmployee);
+
+        activityLogService.logActivity(
+                authentication.getName(),
+                "UPDATE",
+                "Updated employee: " +
+                        employee.getEmployeeName()
+        );
+
+        return employee;
     }
 }

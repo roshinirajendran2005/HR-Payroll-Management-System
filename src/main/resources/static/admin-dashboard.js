@@ -110,11 +110,11 @@ function openAccountSettings() {
 }
 
 function openChangePassword() {
-    alert("Change Password will be implemented next.");
+    window.location.href = "/admin-change-password.html";
 }
 
 function openSecuritySettings() {
-    alert("Security Settings will be implemented next.");
+    window.location.href = "/admin-security.html";
 }
 
 

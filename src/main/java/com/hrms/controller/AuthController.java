@@ -1,11 +1,13 @@
 
 package com.hrms.controller;
 
+import com.hrms.dto.ForgotPasswordRequest;
 import com.hrms.dto.ChangePasswordRequest;
 import com.hrms.dto.ProfileUpdateRequest;
-import org.springframework.web.bind.annotation.PutMapping;
 import com.hrms.entity.AppUser;
 import com.hrms.service.AppUserService;
+import com.hrms.service.ActivityLogService;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
@@ -20,9 +22,14 @@ import java.util.Map;
 public class AuthController {
 
     private final AppUserService appUserService;
+    private final ActivityLogService activityLogService;
 
-    public AuthController(AppUserService appUserService) {
+    public AuthController(
+            AppUserService appUserService,
+            ActivityLogService activityLogService) {
+
         this.appUserService = appUserService;
+        this.activityLogService = activityLogService;
     }
 
     // Employee Registration
@@ -56,6 +63,8 @@ public class AuthController {
 
         return ResponseEntity.ok(profile);
     }
+
+    // Update Profile
     @PutMapping("/profile")
     public ResponseEntity<?> updateProfile(
             @RequestBody ProfileUpdateRequest request,
@@ -71,11 +80,21 @@ public class AuthController {
                         .body("Name and email are required");
             }
 
+            String currentEmail = authentication.getName();
+
             AppUser updatedUser = appUserService.updateProfile(
-                    authentication.getName(),
+                    currentEmail,
                     request.getFullName().trim(),
                     request.getEmail().trim()
             );
+
+            if ("ADMIN".equals(updatedUser.getRole())) {
+                activityLogService.logActivity(
+                        updatedUser.getEmail(),
+                        "UPDATE_PROFILE",
+                        "Admin updated their profile"
+                );
+            }
 
             Map<String, Object> profile = new HashMap<>();
             profile.put("fullName", updatedUser.getFullName());
@@ -89,14 +108,26 @@ public class AuthController {
         }
     }
 
+    // Change Password
     @PostMapping("/change-password")
     public ResponseEntity<?> changePassword(
             @RequestBody ChangePasswordRequest request,
             Authentication authentication) {
 
         try {
-            appUserService.changePassword(
-                    authentication.getName(), request);
+            String email = authentication.getName();
+
+            AppUser user = appUserService.findByEmail(email);
+
+            appUserService.changePassword(email, request);
+
+            if ("ADMIN".equals(user.getRole())) {
+                activityLogService.logActivity(
+                        email,
+                        "CHANGE_PASSWORD",
+                        "Admin changed their password"
+                );
+            }
 
             return ResponseEntity.ok(
                     "Password changed successfully");
@@ -106,4 +137,20 @@ public class AuthController {
         }
     }
 
+    // Forgot Password
+    @PostMapping("/forgot-password")
+    public ResponseEntity<?> forgotPassword(
+            @RequestBody ForgotPasswordRequest request) {
+
+        try {
+            appUserService.forgotPassword(request);
+
+            return ResponseEntity.ok(
+                    "Password reset successfully");
+
+        } catch (RuntimeException e) {
+            return ResponseEntity.badRequest()
+                    .body(e.getMessage());
+        }
+    }
 }

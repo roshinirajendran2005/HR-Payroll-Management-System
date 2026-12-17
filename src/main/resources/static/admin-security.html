@@ -1,0 +1,43 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Settings | HRMS</title>
+    <link rel="stylesheet" href="admin-security.css">
+</head>
+<body>
+
+<div class="container">
+    <div class="security-card">
+        <h2>Security Settings</h2>
+        <p class="subtitle">Manage your administrator account security.</p>
+
+        <div class="security-item">
+            <h3>Account Security</h3>
+            <p>Your account is protected by Spring Security authentication.</p>
+        </div>
+
+        <div class="security-item">
+            <h3>Password Protection</h3>
+            <p>Your password is securely encrypted using BCrypt.</p>
+            <button onclick="changePassword()">Change Password</button>
+        </div>
+
+        <div class="security-item">
+            <h3>Account Role</h3>
+            <p id="adminRole">Loading...</p>
+        </div>
+
+        <p id="message"></p>
+
+        <a href="/admin-dashboard.html" class="back-link">
+            Back to Dashboard
+        </a>
+    </div>
+</div>
+
+<script src="admin-security.js"></script>
+</body>
+</html>

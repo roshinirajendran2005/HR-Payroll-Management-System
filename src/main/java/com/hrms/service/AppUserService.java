@@ -1,5 +1,6 @@
 
             package com.hrms.service;
+            import com.hrms.dto.ForgotPasswordRequest;
             import com.hrms.dto.ChangePasswordRequest;
             import com.hrms.entity.AppUser;
             import com.hrms.repository.AppUserRepository;
@@ -86,4 +87,35 @@
 
                     appUserRepository.save(user);
                 }
+
+                public void forgotPassword(ForgotPasswordRequest request) {
+
+                    if (request.getEmail() == null ||
+                            request.getEmail().trim().isEmpty()) {
+                        throw new RuntimeException("Email is required");
+                    }
+
+                    AppUser user = appUserRepository.findByEmail(
+                                    request.getEmail().trim())
+                            .orElseThrow(() ->
+                                    new RuntimeException("Email is not registered"));
+
+                    if (request.getNewPassword() == null ||
+                            request.getNewPassword().length() < 8) {
+                        throw new RuntimeException(
+                                "Password must contain at least 8 characters");
+                    }
+
+                    if (!request.getNewPassword().equals(
+                            request.getConfirmPassword())) {
+                        throw new RuntimeException(
+                                "New password and confirmation do not match");
+                    }
+
+                    user.setPassword(
+                            passwordEncoder.encode(request.getNewPassword()));
+
+                    appUserRepository.save(user);
+                }
+
             }

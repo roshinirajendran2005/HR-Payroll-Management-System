@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payroll Manager Dashboard</title>
+  <link rel="stylesheet" href="payroll-manager-dashboard.css">
+</head>
+<body>
+
+<div class="sidebar">
+  <h2>HRMS</h2>
+  <p class="role">PAYROLL MANAGER</p>
+
+  <a href="payroll-manager-dashboard.html" class="active">Dashboard</a>
+  <a href="payroll.html">Payroll Management</a>
+  <a href="payroll.html">Salary Details</a>
+
+  <button onclick="logout()">Logout</button>
+</div>
+
+<main class="content">
+
+  <header>
+    <h1>Payroll Manager Dashboard</h1>
+    <p>Welcome, Payroll Manager!</p>
+  </header>
+
+  <section class="cards">
+
+    <div class="card">
+      <h3>Payroll Management</h3>
+      <p>Generate and manage monthly employee payroll records.</p>
+      <a href="payroll.html">Open Module →</a>
+    </div>
+
+    <div class="card">
+      <h3>Salary Details</h3>
+      <p>View employee salary information.</p>
+      <a href="payroll.html">Open Module →</a>
+    </div>
+
+    <div class="card">
+      <h3>Payslips</h3>
+      <p>View employee payroll and salary records.</p>
+      <a href="payroll.html">Open Module →</a>
+    </div>
+
+  </section>
+
+</main>
+
+<script src="payroll-manager-dashboard.js"></script>
+
+</body>
+</html>

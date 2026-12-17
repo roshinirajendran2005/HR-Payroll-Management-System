@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Manager Dashboard</title>
+    <link rel="stylesheet" href="hr-manager-dashboard.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>HRMS</h2>
+    <p class="role">HR MANAGER</p>
+
+    <a href="hr-manager-dashboard.html" class="active">Dashboard</a>
+    <a href="employees.html">Employees</a>
+    <a href="attendance.html">Attendance</a>
+    <a href="leave.html">Leave Management</a>
+
+    <button onclick="logout()">Logout</button>
+</div>
+
+<main class="content">
+    <header>
+        <h1>HR Manager Dashboard</h1>
+        <p>Welcome, HR Manager!</p>
+    </header>
+
+    <section class="cards">
+        <div class="card">
+            <h3>Employee Management</h3>
+            <p>Manage employee information and records.</p>
+            <a href="employees.html">Open Module →</a>
+        </div>
+
+        <div class="card">
+            <h3>Attendance Management</h3>
+            <p>View and manage employee attendance.</p>
+            <a href="attendance.html">Open Module →</a>
+        </div>
+
+        <div class="card">
+            <h3>Leave Management</h3>
+            <p>Review, approve and reject leave requests.</p>
+            <a href="leave.html">Open Module →</a>
+        </div>
+    </section>
+</main>
+
+<script src="hr-manager-dashboard.js"></script>
+</body>
+</html>

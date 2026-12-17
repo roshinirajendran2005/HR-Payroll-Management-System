@@ -23,19 +23,34 @@ payrollForm.addEventListener("submit", async function (event) {
         });
 
         if (!response.ok) {
-            const error = await response.text();
-            throw new Error(error || "Payroll generation failed");
+            let errorMessage = "Payroll generation failed. Please try again.";
+
+            if (response.status === 404) {
+                errorMessage = "Employee not found. Please enter a valid Employee ID.";
+            } else if (response.status === 409) {
+                errorMessage = "Payroll already generated for this month.";
+            } else if (response.status === 400) {
+                errorMessage = "Invalid payroll details. Please check your inputs.";
+            } else if (response.status === 401 || response.status === 403) {
+                errorMessage = "You are not authorized to generate payroll.";
+            }
+
+            throw new Error(errorMessage);
         }
 
         message.innerText = "Payroll generated successfully!";
+        message.style.color = "green";
+
         payrollForm.reset();
 
-        loadPayroll();
+        await loadPayroll();
 
     } catch (error) {
         message.innerText = error.message;
+        message.style.color = "red";
     }
 });
+
 
 // Load Payroll Records
 async function loadPayroll() {
@@ -82,8 +97,10 @@ async function loadPayroll() {
 
     } catch (error) {
         message.innerText = error.message;
+        message.style.color = "red";
     }
 }
+
 
 // View Salary Slip
 async function viewSalarySlip(id) {
@@ -116,6 +133,7 @@ async function viewSalarySlip(id) {
             <html>
             <head>
                 <title>Employee Salary Slip</title>
+
                 <style>
                     body {
                         font-family: Arial, sans-serif;
@@ -208,7 +226,9 @@ async function viewSalarySlip(id) {
                         </tr>
                     </table>
 
-                    <button onclick="window.print()">Print Salary Slip</button>
+                    <button onclick="window.print()">
+                        Print Salary Slip
+                    </button>
 
                 </div>
             </body>
@@ -219,8 +239,10 @@ async function viewSalarySlip(id) {
 
     } catch (error) {
         message.innerText = error.message;
+        message.style.color = "red";
     }
 }
+
 
 // Delete Payroll
 async function deletePayroll(id) {
@@ -235,16 +257,20 @@ async function deletePayroll(id) {
         });
 
         if (!response.ok) {
-            throw new Error("Unable to delete payroll");
+            throw new Error("Unable to delete payroll.");
         }
 
         message.innerText = "Payroll deleted successfully!";
-        loadPayroll();
+        message.style.color = "green";
+
+        await loadPayroll();
 
     } catch (error) {
         message.innerText = error.message;
+        message.style.color = "red";
     }
 }
+
 
 // Load records when page opens
 loadPayroll();

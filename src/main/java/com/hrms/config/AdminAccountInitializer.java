@@ -22,26 +22,38 @@ public class AdminAccountInitializer {
     private String adminPassword;
 
     @Bean
-    public CommandLineRunner createAdmin(
+    public CommandLineRunner createAccounts(
             AppUserRepository repository,
             PasswordEncoder passwordEncoder) {
 
         return args -> {
+            createAccount(repository, passwordEncoder,
+                    adminName, adminEmail, adminPassword, "ADMIN");
 
-            if (!repository.existsByEmail(adminEmail)) {
+            createAccount(repository, passwordEncoder,
+                    "HR Manager", "hrmanager@hrms.com",
+                    "HRManager@123", "HR_MANAGER");
 
-                AppUser admin = new AppUser();
-
-                admin.setFullName(adminName);
-                admin.setEmail(adminEmail);
-                admin.setPassword(
-                        passwordEncoder.encode(adminPassword));
-                admin.setRole("ADMIN");
-
-                repository.save(admin);
-
-                System.out.println("HR Admin account created successfully!");
-            }
+            createAccount(repository, passwordEncoder,
+                    "Payroll Manager", "payrollmanager@hrms.com",
+                    "Payroll@123", "PAYROLL_MANAGER");
         };
+    }
+
+    private void createAccount(
+            AppUserRepository repository,
+            PasswordEncoder passwordEncoder,
+            String name, String email, String password, String role) {
+
+        if (!repository.existsByEmail(email)) {
+            AppUser user = new AppUser();
+            user.setFullName(name);
+            user.setEmail(email);
+            user.setPassword(passwordEncoder.encode(password));
+            user.setRole(role);
+            repository.save(user);
+
+            System.out.println(role + " account created successfully!");
+        }
     }
 }

@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Activity Logs - HRMS</title>
+    <link rel="stylesheet" href="admin-activity-logs.css">
+</head>
+<body>
+
+<div class="container">
+
+    <header class="page-header">
+        <div>
+            <h1>Admin Activity Logs</h1>
+            <p>Track administrative activities in the HRMS.</p>
+        </div>
+
+        <a href="/admin-dashboard.html" class="back-btn">
+            Back to Dashboard
+        </a>
+    </header>
+
+    <section class="activity-card">
+        <div class="card-header">
+            <h2>Recent Activities</h2>
+            <button id="refreshBtn" type="button">
+                Refresh
+            </button>
+        </div>
+
+        <p id="message"></p>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Admin Email</th>
+                    <th>Action</th>
+                    <th>Description</th>
+                    <th>Date & Time</th>
+                </tr>
+                </thead>
+
+                <tbody id="activityTableBody">
+                <tr>
+                    <td colspan="5">Loading activities...</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</div>
+
+<script src="admin-activity-logs.js"></script>
+</body>
+</html>
