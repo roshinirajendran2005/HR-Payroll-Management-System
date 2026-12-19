@@ -192,13 +192,13 @@ function showNotice(event, serviceName = "This service") {
     }
 }
 
+
 async function viewAttendance() {
     const attendanceSection = document.getElementById("attendanceSection");
     const attendanceTableBody = document.getElementById("attendanceTableBody");
 
     try {
-        attendanceTableBody.innerHTML =
-            `<tr><td colspan="6">Loading attendance records...</td></tr>`;
+        attendanceTableBody.replaceChildren();
 
         const response = await fetch("/api/employee/attendance");
 
@@ -211,24 +211,44 @@ async function viewAttendance() {
         attendanceSection.hidden = false;
 
         const profileSection = document.getElementById("profileSection");
-        if (profileSection) {
-            profileSection.hidden = true;
-        }
+        const leaveSection = document.getElementById("leaveSection");
+        const salarySection = document.getElementById("salarySection");
+
+        if (profileSection) profileSection.hidden = true;
+        if (leaveSection) leaveSection.hidden = true;
+        if (salarySection) salarySection.hidden = true;
 
         if (records.length === 0) {
-            attendanceTableBody.innerHTML =
-                `<tr><td colspan="6">No attendance records available.</td></tr>`;
+            const row = document.createElement("tr");
+            const cell = document.createElement("td");
+
+            cell.colSpan = 6;
+            cell.textContent = "No attendance records available.";
+
+            row.appendChild(cell);
+            attendanceTableBody.appendChild(row);
+
         } else {
-            attendanceTableBody.innerHTML = records.map(record => `
-                <tr>
-                    <td>${record.id}</td>
-                    <td>${record.attendanceDate}</td>
-                    <td>${record.status}</td>
-                    <td>${record.checkIn || "-"}</td>
-                    <td>${record.checkOut || "-"}</td>
-                    <td>${record.remarks || "-"}</td>
-                </tr>
-            `).join("");
+            records.forEach(record => {
+                const row = document.createElement("tr");
+
+                const values = [
+                    record.id,
+                    record.attendanceDate,
+                    record.status,
+                    record.checkIn || "-",
+                    record.checkOut || "-",
+                    record.remarks || "-"
+                ];
+
+                values.forEach(value => {
+                    const cell = document.createElement("td");
+                    cell.textContent = value ?? "";
+                    row.appendChild(cell);
+                });
+
+                attendanceTableBody.appendChild(row);
+            });
         }
 
         attendanceSection.scrollIntoView({ behavior: "smooth" });
@@ -237,6 +257,7 @@ async function viewAttendance() {
         showMessage(error.message, "red");
     }
 }
+
 // Close attendance section
 function closeAttendance() {
     const section = document.getElementById("attendanceSection");
@@ -249,13 +270,21 @@ function closeAttendance() {
 }
 
 // VIEW LEAVE REQUESTS
+
+// VIEW LEAVE REQUESTS
 async function viewLeaves() {
     const leaveSection = document.getElementById("leaveSection");
     const leaveTableBody = document.getElementById("leaveTableBody");
 
     try {
-        leaveTableBody.innerHTML =
-            `<tr><td colspan="6">Loading leave requests...</td></tr>`;
+        leaveTableBody.replaceChildren();
+
+        const loadingRow = document.createElement("tr");
+        const loadingCell = document.createElement("td");
+        loadingCell.colSpan = 6;
+        loadingCell.textContent = "Loading leave requests...";
+        loadingRow.appendChild(loadingCell);
+        leaveTableBody.appendChild(loadingRow);
 
         const response = await fetch("/api/employee/leaves");
 
@@ -270,20 +299,42 @@ async function viewLeaves() {
         document.getElementById("profileSection").hidden = true;
         document.getElementById("attendanceSection").hidden = true;
 
+        leaveTableBody.replaceChildren();
+
         if (leaves.length === 0) {
-            leaveTableBody.innerHTML =
-                `<tr><td colspan="6">No leave requests available.</td></tr>`;
+            const row = document.createElement("tr");
+            const cell = document.createElement("td");
+
+            cell.colSpan = 6;
+            cell.textContent = "No leave requests available.";
+
+            row.appendChild(cell);
+            leaveTableBody.appendChild(row);
+
         } else {
-            leaveTableBody.innerHTML = leaves.map(leave => `
-                <tr>
-                    <td>${leave.id}</td>
-                    <td>${leave.leaveType}</td>
-                    <td>${leave.startDate}</td>
-                    <td>${leave.endDate}</td>
-                    <td>${leave.reason}</td>
-                    <td>${leave.status}</td>
-                </tr>
-            `).join("");
+            leaves.forEach(leave => {
+                const row = document.createElement("tr");
+
+                const values = [
+                    leave.id,
+                    leave.leaveType,
+                    leave.startDate,
+                    leave.endDate,
+                    leave.reason,
+                    leave.status
+                ];
+
+                values.forEach(value => {
+                    const cell = document.createElement("td");
+
+                    // Safely display user-provided data
+                    cell.textContent = value ?? "";
+
+                    row.appendChild(cell);
+                });
+
+                leaveTableBody.appendChild(row);
+            });
         }
 
         leaveSection.scrollIntoView({
@@ -295,6 +346,7 @@ async function viewLeaves() {
         showMessage(error.message, "red");
     }
 }
+
 
 
 // APPLY FOR LEAVE
@@ -347,25 +399,24 @@ function closeLeaves() {
 
 
 // VIEW EMPLOYEE SALARY
-async function viewSalary() {
 
+async function viewSalary() {
     const salarySection = document.getElementById("salarySection");
     const salaryTableBody = document.getElementById("salaryTableBody");
 
     try {
-
-        salaryTableBody.innerHTML =
-            `<tr><td colspan="7">Loading salary details...</td></tr>`;
+        salaryTableBody.replaceChildren();
 
         const response = await fetch("/api/employee/salary");
 
         if (!response.ok) {
-            throw new Error("Unable to load salary details. Status: " + response.status);
+            throw new Error(
+                "Unable to load salary details. Status: " + response.status
+            );
         }
 
         const salaries = await response.json();
 
-        // Hide other sections
         document.getElementById("profileSection").hidden = true;
         document.getElementById("attendanceSection").hidden = true;
         document.getElementById("leaveSection").hidden = true;
@@ -373,33 +424,42 @@ async function viewSalary() {
         salarySection.hidden = false;
 
         if (salaries.length === 0) {
+            const row = document.createElement("tr");
+            const cell = document.createElement("td");
 
-            salaryTableBody.innerHTML =
-                `<tr><td colspan="7">No salary records available.</td></tr>`;
+            cell.colSpan = 7;
+            cell.textContent = "No salary records available.";
+
+            row.appendChild(cell);
+            salaryTableBody.appendChild(row);
 
         } else {
-
-            salaryTableBody.innerHTML = salaries.map(salary => {
-
+            salaries.forEach(salary => {
                 const monthName = new Date(
                     salary.payrollYear,
                     salary.payrollMonth - 1
                 ).toLocaleString("en-IN", { month: "long" });
 
-                return `
-                    <tr>
-                        <td>${salary.id}</td>
-                        <td>${monthName}</td>
-                        <td>${salary.payrollYear}</td>
-                        <td>₹${salary.basicSalary}</td>
-                        <td>₹${salary.allowances}</td>
-                        <td>₹${salary.deductions}</td>
-                        <td>₹${salary.netSalary}</td>
-                    </tr>
-                `;
+                const values = [
+                    salary.id,
+                    monthName,
+                    salary.payrollYear,
+                    "₹" + salary.basicSalary,
+                    "₹" + salary.allowances,
+                    "₹" + salary.deductions,
+                    "₹" + salary.netSalary
+                ];
 
-            }).join("");
+                const row = document.createElement("tr");
 
+                values.forEach(value => {
+                    const cell = document.createElement("td");
+                    cell.textContent = value ?? "";
+                    row.appendChild(cell);
+                });
+
+                salaryTableBody.appendChild(row);
+            });
         }
 
         salarySection.scrollIntoView({
@@ -410,12 +470,11 @@ async function viewSalary() {
         showMessage("");
 
     } catch (error) {
-
         console.error("Salary loading error:", error);
         showMessage(error.message, "red");
-
     }
 }
+
 
 
 // CLOSE SALARY SECTION

@@ -1,8 +1,6 @@
 
 async function loadEmployees() {
-
     try {
-
         const response = await fetch("/api/employees");
 
         if (!response.ok) {
@@ -10,66 +8,71 @@ async function loadEmployees() {
         }
 
         const employees = await response.json();
-
         const table = document.getElementById("employeeTable");
 
         table.innerHTML = "";
 
         employees.forEach(employee => {
+            const row = document.createElement("tr");
 
-            const row = `
-                <tr>
-                    <td>${employee.id}</td>
-                    <td>${employee.employeeName}</td>
-                    <td>${employee.phone}</td>
-                    <td>${employee.email}</td>
-                    <td>${employee.department}</td>
-                    <td>${employee.designation}</td>
-                    <td>${employee.basicSalary}</td>
-                    <td>${employee.allowances}</td>
-                    <td>${employee.deductions}</td>
+            const values = [
+                employee.id,
+                employee.employeeName,
+                employee.phone,
+                employee.email,
+                employee.department,
+                employee.designation,
+                employee.basicSalary,
+                employee.allowances,
+                employee.deductions
+            ];
 
-                    <td style="white-space: nowrap;">
+            values.forEach(value => {
+                const cell = document.createElement("td");
+                cell.textContent = value ?? "";
+                row.appendChild(cell);
+            });
 
-                        <button class="edit-btn" data-id="${employee.id}">
-                            Edit
-                        </button>
+            const actionCell = document.createElement("td");
+            actionCell.style.whiteSpace = "nowrap";
 
-                        <button onclick="deleteEmployee(${employee.id})">
-                            Delete
-                        </button>
+            const editButton = document.createElement("button");
+            editButton.textContent = "Edit";
+            editButton.className = "edit-btn";
+            editButton.dataset.id = employee.id;
 
-                    </td>
-                </tr>
-            `;
+            const deleteButton = document.createElement("button");
+            deleteButton.textContent = "Delete";
+            deleteButton.dataset.id = employee.id;
+            deleteButton.className = "delete-btn";
 
-            table.innerHTML += row;
+            actionCell.appendChild(editButton);
+            actionCell.appendChild(deleteButton);
 
-        });
-
-        // Edit button functionality
-        // Edit button functionality
-        document.getElementById("employeeTable").addEventListener("click", function(event) {
-
-            const button = event.target.closest(".edit-btn");
-
-            if (!button) {
-                return;
-            }
-
-            const id = button.getAttribute("data-id");
-
-            window.location.href = "/edit-employee.html?id=" + id;
-
+            row.appendChild(actionCell);
+            table.appendChild(row);
         });
 
     } catch (error) {
-
         alert("Error loading employees: " + error.message);
-
     }
 }
 
+// Handle Edit and Delete buttons
+document.getElementById("employeeTable").addEventListener("click", function(event) {
+
+    const editButton = event.target.closest(".edit-btn");
+    const deleteButton = event.target.closest(".delete-btn");
+
+    if (editButton) {
+        const id = editButton.dataset.id;
+        window.location.href = "/edit-employee.html?id=" + encodeURIComponent(id);
+    }
+
+    if (deleteButton) {
+        deleteEmployee(deleteButton.dataset.id);
+    }
+});
 
 // Delete Employee
 async function deleteEmployee(id) {
@@ -78,13 +81,10 @@ async function deleteEmployee(id) {
         "Are you sure you want to delete this employee?"
     );
 
-    if (!confirmDelete) {
-        return;
-    }
+    if (!confirmDelete) return;
 
     try {
-
-        const response = await fetch("/api/employees/" + id, {
+        const response = await fetch("/api/employees/" + encodeURIComponent(id), {
             method: "DELETE"
         });
 
@@ -93,16 +93,12 @@ async function deleteEmployee(id) {
         }
 
         alert("Employee deleted successfully!");
-
         await loadEmployees();
 
     } catch (error) {
-
         alert("Error: " + error.message);
-
     }
 }
 
-
-// Load employees when page opens
+// Load employees
 loadEmployees();

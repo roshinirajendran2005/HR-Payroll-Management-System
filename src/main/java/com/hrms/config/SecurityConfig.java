@@ -2,14 +2,17 @@
 package com.hrms.config;
 
 import com.hrms.service.AppUserDetailsService;
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
-import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.web.authentication.HttpStatusEntryPoint;
 
 @Configuration
 public class SecurityConfig {
@@ -33,6 +36,7 @@ public class SecurityConfig {
 
     @Bean
     public AuthenticationSuccessHandler authenticationSuccessHandler() {
+
         return (request, response, authentication) -> {
 
             boolean isAdmin = authentication.getAuthorities().stream()
@@ -46,10 +50,13 @@ public class SecurityConfig {
 
             if (isAdmin) {
                 response.sendRedirect("/admin-dashboard.html");
+
             } else if (isHRManager) {
                 response.sendRedirect("/hr-manager-dashboard.html");
+
             } else if (isPayrollManager) {
                 response.sendRedirect("/payroll-manager-dashboard.html");
+
             } else {
                 response.sendRedirect("/employee-dashboard.html");
             }
@@ -64,10 +71,12 @@ public class SecurityConfig {
 
         http
                 .authenticationProvider(authenticationProvider)
+
                 .csrf(csrf -> csrf.disable())
 
                 .authorizeHttpRequests(auth -> auth
 
+                        // Public pages and authentication APIs
                         .requestMatchers(
                                 "/login.html",
                                 "/register.html",
@@ -81,14 +90,14 @@ public class SecurityConfig {
                                 "/api/auth/forgot-password"
                         ).permitAll()
 
-                        // Admin and HR Manager access
+                        // Admin and HR Manager APIs
                         .requestMatchers(
                                 "/api/employees/**",
                                 "/api/attendance/**",
                                 "/api/leaves/**"
                         ).hasAnyRole("ADMIN", "HR_MANAGER")
 
-                        // Admin and Payroll Manager access
+                        // Admin and Payroll Manager APIs
                         .requestMatchers(
                                 "/api/payroll/**"
                         ).hasAnyRole("ADMIN", "PAYROLL_MANAGER")
@@ -115,7 +124,7 @@ public class SecurityConfig {
                                 "/payroll-manager-dashboard.js"
                         ).hasRole("PAYROLL_MANAGER")
 
-                        // Employee access
+                        // Employee dashboard and APIs
                         .requestMatchers(
                                 "/employee-dashboard.html",
                                 "/employee-dashboard.css",
@@ -123,9 +132,19 @@ public class SecurityConfig {
                                 "/api/employee/**"
                         ).hasRole("EMPLOYEE")
 
+                        // All other requests require authentication
                         .anyRequest().authenticated()
                 )
 
+                // Return 401 for unauthenticated API requests
+                .exceptionHandling(exception -> exception
+                        .defaultAuthenticationEntryPointFor(
+                                new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED),
+                                request -> request.getServletPath().startsWith("/api/")
+                        )
+                )
+
+                // Form login
                 .formLogin(form -> form
                         .loginPage("/login.html")
                         .loginProcessingUrl("/login")
@@ -136,6 +155,7 @@ public class SecurityConfig {
                         .permitAll()
                 )
 
+                // Logout
                 .logout(logout -> logout
                         .logoutUrl("/logout")
                         .logoutSuccessUrl("/login.html?logout=true")

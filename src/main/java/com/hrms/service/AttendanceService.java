@@ -1,6 +1,7 @@
 
 package com.hrms.service;
-
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
 import com.hrms.dto.AttendanceRequest;
 import com.hrms.entity.Attendance;
 import com.hrms.entity.Employee;
@@ -63,7 +64,10 @@ public class AttendanceService {
 
     public Attendance getAttendanceById(Long id) {
         return attendanceRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Attendance not found"));
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Attendance not found with ID: " + id
+                ));
     }
 
     public Attendance updateAttendance(Long id, AttendanceRequest request) {
